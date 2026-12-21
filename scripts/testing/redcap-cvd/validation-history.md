@@ -5,12 +5,14 @@ facility commit, comparison month, outcome, explained differences, outstanding
 actions and separate deployment decision. Keep credentials, records, detailed
 diagnostics and generated reports private.
 
-## PID 1107 · BNR-CVD_JC · planned 21 December 2026
+## PID 1107 · BNR-CVD_JC · 21 December 2026
 
-- Purpose — check revised fields, calculations, validation and missing-data conventions.
-- Operational reference — 05577a3, Steps 1–3 through November 2026.
-- Evidence to review — verify both arms and dates, hidden month fields, duplicate
-  references, age recalculation (seven reported), missing codes, quarantines
-  and all five input datasets. Do not remove suspected dummy records.
-- Status — synthetic checks only. Local preflight, extraction, preparation,
-  comparison and developer review pending. No deployment decision.
+- Local TEST run with validator 3a0ab7f and operational source 05577a3 through November 2026.
+- Steps 1–3 passed extraction, retention, structure, counts and event identity checks.
+  All five analytical inputs were generated. No disruption attributable to revisions identified.
+- Historical comparison PARTIAL. June 2026 raw archive fully matched with additional TEST events.
+  Only cfage differed on matched rows. Matched count input values including age were unchanged.
+  No corresponding archived inputs for the other four datasets or later months.
+- Developer follow-up pending on date completeness, age flags, admission time and troponin
+  conventions, recalculation coverage and repeat configuration (HTTP 400). Attribution unresolved.
+- Final indicators and forms outside scope. No production change or deployment decision.
