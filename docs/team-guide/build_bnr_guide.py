@@ -1,4 +1,4 @@
-"""Build the monthly workflow sheet and the Windows installation guide in the current folder with ReportLab 4.
+"""Build the introduction, monthly workflow sheet and the Windows installation guide in the current folder with ReportLab 4.
 Run from any directory. Uses the repository crest and installed Montserrat and
 Open Sans static TTFs. Optional BNR_GUIDE_FONTS points to a folder of TTFs.
 ReportLab defaults keep the guide buildable on a machine without these fonts.
@@ -118,46 +118,49 @@ def note(y,heading,body,k=1):
     para(54,y+40,484,body,10.9,14.6)
     return y+height
 
-pages=1
-begin(1,'STAFF ORIENTATION','From a monthly extract to the website')
-para(39,118,514,'Once a month has ended, the analyst chooses the authorised year and month in the Stata BNR menu. Each extract includes earlier records available in REDCap up to that cut-off. Use the same period throughout each workflow.',11.3,15.7,limit=3)
-for x,name,steps in [
-    (39,'CVD events',[
-    ('Extract event records','Select events from 1 January 2024 through the chosen month-end.'),
-    ('Add the historical records','Combine the extract with the fixed 2009–2023 event history. Check dates and totals.'),
-    ('Prepare the analysis','Create the datasets needed to calculate the event measures.'),
-    ('Calculate the measures','Produce counts and rates for heart attacks and strokes.'),
-    ('Prepare, review and approve','Check results and disclosure risks in the proposed files. Record approval only when the checks pass.')]),
-    (304,'CVD deaths',[
-    ('Extract death certificates','Exclude deaths after the cut-off. Keep missing or invalid dates for review.'),
-    ('Classify deaths','Assess the evidence for cardiovascular disease on each death certificate.'),
-    ('Calculate the measures','Produce death counts, crude rates and age-standardised rates.'),
-    ('Prepare and review','Check the proposed figures and every public file for disclosure risks.'),
-    ('Record approval','An authorised reviewer approves the exact files that passed the checks.')])]:
-    rect(x,179,252,35,navy)
-    title(x+12,202,name,14,white)
-    for i,(head,body) in enumerate(steps):
-        y=217+i*66
-        review=i==4 or (i==3 and x==304)
-        col=teal if review else blue
-        rect(x,y,252,63,mint if review else ice)
-        if i>0: line(x+17,y-4,x+17,y+16,col)
-        if i<4: line(x+17,y+16,x+17,y+63,col)
-        circle(x+17,y+16,9,col)
-        title(x+17,y+19.5,str(i+1),9.5,white,align='mid')
-        title(x+34,y+19,head,10.9,col,width=213)
-        para(x+34,y+34,211,body,9.9,12.7,limit=3)
-    arrow(x+126,546,x+126,563)
-rect(39,566,517,73,navy)
-title(53,588,'6    Publish each approved release in Stata',13.1,white)
-para(53,608,488,'Approval alone leaves the results private. Step 6 checks each approved package, creates the official public release and copies it to the website folders.',10.9,14.5,white,2)
-arrow(297,641,297,658)
-title(39,680,'Make the results visible online',15)
-para(39,701,514,'The publisher builds and checks the site locally. Once the reviewed change merges into the main branch, GitHub builds and deploys the site. Check the live dashboards, tables and downloads for the correct period.',10.9,14.8,limit=3)
-rect(39,748,517,33,sand)
-title(50,769,'If a check fails, stop. Correct the source and repeat the affected steps.',10.6,rust)
-end()
+def monthly_workflow(n):
+    begin(n,'STAFF ORIENTATION','From a monthly extract to the website')
+    para(39,118,514,'Once a month has ended, the analyst chooses the authorised year and month in the Stata BNR menu. Each extract includes earlier records available in REDCap up to that cut-off. Use the same period throughout each workflow.',11.3,15.7,limit=3)
+    for x,name,steps in [
+        (39,'CVD events',[
+        ('Extract event records','Select events from 1 January 2024 through the chosen month-end.'),
+        ('Add the historical records','Combine the extract with the fixed 2009–2023 event history. Check dates and totals.'),
+        ('Prepare the analysis','Create the datasets needed to calculate the event measures.'),
+        ('Calculate the measures','Produce counts and rates for heart attacks and strokes.'),
+        ('Prepare, review and approve','Check results and disclosure risks in the proposed files. Record approval only when the checks pass.')]),
+        (304,'CVD deaths',[
+        ('Extract death certificates','Exclude deaths after the cut-off. Keep missing or invalid dates for review.'),
+        ('Classify deaths','Assess the evidence for cardiovascular disease on each death certificate.'),
+        ('Calculate the measures','Produce death counts, crude rates and age-standardised rates.'),
+        ('Prepare and review','Check the proposed figures and every public file for disclosure risks.'),
+        ('Record approval','An authorised reviewer approves the exact files that passed the checks.')])]:
+        rect(x,179,252,35,navy)
+        title(x+12,202,name,14,white)
+        for i,(head,body) in enumerate(steps):
+            y=217+i*66
+            review=i==4 or (i==3 and x==304)
+            col=teal if review else blue
+            rect(x,y,252,63,mint if review else ice)
+            if i>0: line(x+17,y-4,x+17,y+16,col)
+            if i<4: line(x+17,y+16,x+17,y+63,col)
+            circle(x+17,y+16,9,col)
+            title(x+17,y+19.5,str(i+1),9.5,white,align='mid')
+            title(x+34,y+19,head,10.9,col,width=213)
+            para(x+34,y+34,211,body,9.9,12.7,limit=3)
+        arrow(x+126,546,x+126,563)
+    rect(39,566,517,73,navy)
+    title(53,588,'6    Publish each approved release in Stata',13.1,white)
+    para(53,608,488,'Approval alone leaves the results private. Step 6 checks each approved package, creates the official public release and copies it to the website folders.',10.9,14.5,white,2)
+    arrow(297,641,297,658)
+    title(39,680,'Make the results visible online',15)
+    para(39,701,514,'The publisher builds and checks the site locally. Once the reviewed change merges into the main branch, GitHub builds and deploys the site. Check the live dashboards, tables and downloads for the correct period.',10.9,14.8,limit=3)
+    rect(39,748,517,33,sand)
+    title(50,769,'If a check fails, stop. Correct the source and repeat the affected steps.',10.6,rust)
+    end()
 
+
+pages=1
+monthly_workflow(1)
 c.save()
 print(output)
 pages=8
@@ -373,6 +376,105 @@ for i,(head,body) in enumerate([
 title(39,697,'If something looks wrong',13.5,rust)
 para(39,720,514,'Stop and record the page, step and first error. Remove patient details, access keys and private paths before sharing a message. For recovery, use the current Technical Manual or contact the BNR lead.',10.8,14.6,limit=3)
 link(39,779,'Workstation setup and recovery',web+'technical/getting-started/workstation-setup.html')
+end()
+c.save()
+print(output)
+
+# Introductory guide. Reuse the single-page handout for the monthly workflow.
+pages=5
+output=Path.cwd()/'BNR_Introduction_v0.1.pdf'
+c=Canvas(str(output),pagesize=A4,invariant=1)
+c.setTitle('Introducing the BNR Info-Hub | A guide for staff')
+c.setAuthor('Barbados National Registry')
+methods=web+'methods/interpretation/'
+begin(1,'GETTING STARTED','Introducing the BNR Info-Hub')
+para(39,119,515,'The Barbados National Registry (BNR) brings together evidence on heart attacks, strokes and deaths from cardiovascular disease (CVD). This guide follows the figures from the public website back to the records and decisions behind them.',11.5,16,limit=4)
+rect(39,188,517,78,navy)
+title(55,211,'A first task for a new team member',13,white)
+para(55,232,480,'A colleague needs the number of strokes recorded last year. Start with the events dashboard. Check the year is complete and read the measure before quoting it.',11,15,white,2)
+for i,(name,body,a,url,b,url2) in enumerate([
+    ('Explore events and deaths','Choose events to count episodes of illness or deaths to study mortality. Select the period, age group and sex. Use the tables to check the exact value behind a chart.',
+     'Events dashboard',cvd+'metrics/burden/','Deaths dashboard',cvd+'metrics/mortality/'),
+    ('Put the latest month in context','The rolling update brings together the latest month available for both series, the last three months and a longer trend. The annual report adds national estimates. Special studies examine topics such as survival after an event.',
+     'Reports and updates',cvd,'Published tables',cvd+'tables/'),
+    ('Check the definition','The public methods explain which records qualify and how BNR calculates each measure. Check the source and period covered before comparing two figures. A delay in reporting can change the apparent trend.',
+     'Event definitions',methods+'classifying-cvd-events.html','Death definitions',methods+'classifying-cvd-deaths.html'),
+    ('Reuse the evidence','Download summary tables in CSV or Stata format. The accompanying metadata explain the fields, labels and units. For a slide, save an events chart as PNG or SVG and retain the source, period and filters.',
+     'Data downloads',web+'downloads/','Latest releases',web+'news/')]):
+    y=302+i*108
+    circle(57,y-4,15,cols[i])
+    title(57,y,str(i+1),11.4,white,align='mid')
+    title(86,y,name,13.3,cols[i])
+    para(86,y+19,468,body,10.7,14.1,limit=4)
+    link(86,y+79,a,url,cols[i])
+    link(285,y+79,b,url2,cols[i])
+    line(86,y+91,556,y+91)
+for x,label,n in [(39,'02   Counting',2),(159,'03   Safeguards',3),(299,'04   Monthly workflow',4),(466,'05   Using data',5)]:
+    jump(x,763,label,n)
+end()
+
+begin(2,'DEFINITIONS','What the Registry counts',teal)
+para(39,120,517,'An event is a heart attack or stroke that meets the Registry’s clinical rules. One person can have several events. A transfer between hospitals for the same stroke still counts as one event.',11.5,16,limit=3)
+rect(39,182,517,111,mint)
+title(54,204,'TEACHING EXAMPLE    /    HOSPITAL RECORDS FOR ONE YEAR',9.5,teal)
+for x,value,label in [(119,'120','strokes'),(291,'80','heart attacks'),(469,'200','CVD events')]:
+    title(x,247,value,25,navy,align='mid')
+    txt(x,273,label,11,teal,B,align='mid')
+for x,symbol in [(205,'+'),(378,'=')]: title(x,248,symbol,20,teal,align='mid')
+para(39,320,517,'The 200 events could involve fewer than 200 people. Two events in the same person must be at least 28 days apart and each must meet the clinical definition. BNR excludes duplicate records and people who live outside Barbados.',11,15.5,limit=4)
+title(39,395,'Three ways to describe the same year',15.5)
+for i,(name,detail) in enumerate([
+    ('Hospital-recorded events','Start with eligible events found through hospital records. This is the basis for monthly reporting. Some people die before reaching hospital.'),
+    ('Primary national estimate','For annual figures covering all ages, BNR estimates how many events hospital records missed. It checks for overlap and adds an estimate based on death certificates with Clear or Likely evidence of CVD.'),
+    ('Inclusive national estimate','This repeats the calculation with Possible evidence included too. Compare it with the Primary estimate to see how much the result depends on less certain evidence. Never add the two estimates together.')]):
+    y=415+i*86
+    rect(39,y,517,81,pale[i])
+    title(54,y+19,name,11.9,cols[i])
+    para(54,y+37,485,detail,10.6,13.5,limit=4)
+title(39,702,'Deaths are a separate measure',13)
+para(39,723,516,'The mortality dashboard counts deaths using evidence on death certificates. A fatal stroke can appear in both series. Adding events and deaths would count some of the same episodes twice.',10.9,14.5,limit=3)
+link(39,781,'Source and worked example in the BNR methods',web+'methods/measures/cvd-event-counts.html',teal)
+end()
+
+begin(3,'PRIVATE TO PUBLIC','How records become public figures',purple)
+para(39,119,517,'An analyst works with individual records in a private workspace. A reader sees only the summaries cleared for publication. The website has no direct connection to the patient database.',11.5,16,limit=3)
+for i,(name,body) in enumerate([
+    ('Private records and calculations','An authorised analyst uses Stata to extract records from REDCap, the Registry database, for the chosen period. The team keeps a dated copy. Stata checks dates, applies the case definitions and calculates counts and rates.'),
+    ('Proposed files for review','The workflow prepares summary tables and metadata together. It hides small counts and checks related figures. The proposed files remain private while a reviewer checks the results and the protection applied.'),
+    ('Approval and release','An authorised reviewer records approval for a specific set of files. At publication, Stata checks them against the approved list. A missing or changed file stops the release. The team must resolve the difference before proceeding.'),
+    ('The public website','Stata saves the official public release and copies it to the website folders. Quarto builds the web pages from these copies. The publisher checks the local preview and verifies the live site after the reviewed update goes online.')]):
+    y=181+104*i
+    if i<3: arrow(59,y+18,59,y+82,cols[i])
+    circle(59,y+2,15,cols[i])
+    title(59,y+6,str(i+1),11,white,align='mid')
+    title(88,y+6,name,13,cols[i])
+    para(88,y+27,464,body,10.9,14.6,limit=5)
+rect(39,589,517,166,lilac)
+title(54,613,'Why a second figure may disappear',13.5,purple)
+para(54,636,484,'Imagine a table with just two groups. If the total is 20 and one group has 17 events, a reader can work out the hidden count of 3 by subtraction.',11,15,limit=3)
+para(54,682,484,'BNR protects counts from 1 to 5. It may also hide a larger count, a total or a rate that gives away the small number. Checks extend across tables and releases. An asterisk (*) means the value is withheld. Never replace it with zero.',11,15,limit=4)
+link(39,780,'How BNR protects confidentiality',methods+'confidentiality.html',purple)
+jump(338,780,'Continue to the monthly workflow',4)
+end()
+
+monthly_workflow(4)
+begin(5,'INTERPRETATION','Using a figure in a briefing',rust)
+para(39,119,517,'Return to the request for last year’s stroke count. A service planner may need the volume of events. A colleague comparing years may need a rate. Choose the measure that matches the decision.',11.5,16,limit=3)
+for i,(name,body) in enumerate([
+    ('Count','Describe workload. In the teaching example, hospitals recorded 120 eligible strokes. A larger population can produce more events even if individual risk stays the same.'),
+    ('Percentage','Describe the mix of events. Strokes accounted for 120 of the 200 CVD events, or 60%. This describes the share of recorded events that were strokes. It says nothing about the percentage of residents who had a stroke.'),
+    ('Crude rate','Relate events to the size of the population. For an annual rate per 100,000, divide the year’s events by the population for that year and multiply by 100,000. Match the age and sex groups in both figures.'),
+    ('Age-standardised rate','Compare years using the same reference age distribution. This reduces the effect of population ageing on the comparison. Use the observed count to plan for actual numbers of events.')]):
+    y=179+i*88
+    rect(39,y,517,83,pale[i])
+    title(54,y+20,name,12,cols[i])
+    para(54,y+39,485,body,10.6,13.5,limit=4)
+title(39,562,'When two figures differ',15)
+para(39,585,517,'Check the period, filters and definitions. Monthly hospital counts and annual national estimates cover different sources. Check the release dates too. Later extracts may include records that arrived after the first cut-off.',11,15,limit=4)
+para(39,637,517,'If the figures still disagree, keep both references and ask the BNR team to check them before quoting either. Record the page or table, measure, filters and release date.',11,15,limit=3)
+note(682,'Try it on the site','Find the stroke count for a complete year. Match it to the same hospital-recorded series in a table. Write one sentence naming the population, year, measure and source.',1)
+link(39,783,'Compare counts, percentages and rates',methods+'counts-percentages-rates.html')
+jump(416,783,'Back to the site guide',1)
 end()
 c.save()
 print(output)
