@@ -16,7 +16,7 @@ from reportlab.lib.colors import HexColor
 
 root = Path(__file__).resolve().parents[2]
 crest = root / 'site/assets/images/uwi-crestonly-20p.png'
-output = Path.cwd() / 'BNR_Brochure_v0.5.pdf'
+output = Path.cwd() / 'BNR_Brochure_v0.6.pdf'
 folders = [Path(os.environ.get('WINDIR','C:/Windows'))/'Fonts',
            Path(os.environ.get('LOCALAPPDATA',''))/'Microsoft/Windows/Fonts',
            Path('/usr/share/fonts/truetype/artifacts/montserrat'),
@@ -123,7 +123,7 @@ def begin(n,section,heading,accent=blue):
     title(39,89,heading,21.2,width=518)
 def end():
     line(39,796,556,796)
-    txt(39,814,'BNR Info-Hub    /    Draft 0.5    /    23 December 2026',8.6,muted)
+    txt(39,814,'BNR Info-Hub    /    Draft 0.6    /    23 December 2026',8.6,muted)
     txt(459,814,'Source 3574cf6',8.5,muted,align='right')
     title(556,814,f'{page:02}   /   03',9,navy,align='right')
     c.showPage()
@@ -144,100 +144,105 @@ h=W*202/1279
 c.drawImage(str(hero),0,H-111.5-h/2,W,h)
 c.restoreState()
 rect(0,125,W,120,navy)
-title(39,163,'Cardiovascular health in Barbados',24.5,white,width=517)
-para(39,189,515,'How are heart attacks and strokes changing across Barbados? The BNR Info-Hub brings national surveillance data, reports and methods together so you can explore the evidence and use it in your work.',11.7,16.6,white,3)
-title(39,280,'Start with your question',17.5)
-link(438,279,'Visit the Info-Hub',web)
+title(39,161,'A new way to report CVD in Barbados',23.7,white,width=517)
+para(39,186,515,'The Barbados National Registry now brings cardiovascular disease (CVD) data, reports and methods together in one public resource. Use the Info-Hub to plan services, track changes in heart attacks and strokes, and brief colleagues.',11.7,16.5,white,3)
+title(39,280,'Evidence for planning and policy',17.3)
+link(437,279,'Visit the Info-Hub',web)
 for i,(heading,body,links) in enumerate([
-    ('How much care might people need?',
-     'Use event counts to see the volume of heart attacks and strokes over time. Break the figures down by age and sex to help plan services. One person can have more than one event.',
-     [('Events dashboard',cvd+'metrics/burden/'),('Public tables',cvd+'tables/')]),
-    ('Are rates changing over time?',
-     'Use rates to compare years when the population has changed. Age-standardised rates help you see how much of a trend remains after accounting for differences in age structure.',
-     [('Deaths dashboard',cvd+'metrics/mortality/'),('Methods and definitions',web+'methods/')]),
-    ('What should I take to a meeting?',
-     'Start with a one-page briefing. Follow a rolling three-month update for recent patterns, or explore the annual report and special studies for a fuller explanation.',
+    ('The latest figures in one place',
+     'The dashboards show the latest approved figures for cardiovascular events and deaths. Explore counts by age and sex to see where the burden falls and help plan the services people need.',
+     [('Events dashboard',cvd+'metrics/burden/'),('Deaths dashboard',cvd+'metrics/mortality/')]),
+    ('A longer view of change',
+     'Follow trends across years. Counts show the volume of events. Age-standardised rates help you compare years even as the age profile of Barbados changes.',
+     [('Explore the tables',cvd+'tables/'),('How to compare rates',web+'methods/interpretation/counts-percentages-rates.html')]),
+    ('Reports for different decisions',
+     'Take a one-page briefing to a meeting, follow recent developments in the rolling three-month update or use the annual report to inform longer-term plans. Special studies examine individual priorities in depth.',
      [('Reports and updates',cvd),('Latest releases',web+'news/')]),
-    ('Can I use the figures in my own work?',
-     'Find the release you need in the open data catalogue. Download summary data in CSV or Stata format, with labels and notes to help you interpret the measures and cite the Registry.',
-     [('Download data',web+'downloads/')])]):
+    ('Open data and graphics for reuse',
+     'Download summary data in CSV or Stata format with the notes needed to interpret them. Save charts from the events dashboard as PNG or SVG files for your own presentations and reports. Please credit the Registry.',
+     [('Download data',web+'downloads/'),('Find a chart',cvd+'metrics/burden/')])]):
     y=319+i*115
     line(39,y-19,556,y-19)
     icon(i,64,y+21)
     title(105,y,heading,13.2,cols[i])
     para(105,y+20,449,body,11.1,15.4,limit=4)
     for j,(s,url) in enumerate(links):
-        link(105+162*j,y+80,s,url,cols[i])
+        link(105+162*j,y+82,s,url,cols[i])
 end()
 
-begin(2,'BEHIND THE FIGURES','Why you can trust the figures',teal)
-para(39,119,515,'A figure in a dashboard, a table or a download can be traced back to the release the Registry approved. The same checks apply each time the team updates the data.',11.7,16.5,limit=3)
+begin(2,'BEHIND THE FIGURES','Trust in every release',teal)
+para(39,119,515,'When a figure informs a decision, the team needs to know where it came from and who checked it. The Registry keeps that evidence with each release.',11.7,16.5,limit=3)
+rect(39,166,517,151,navy)
+title(55,191,'A RECORD OF EVERY RELEASE',9.8,'#8EE1CE')
+for j,(name,body) in enumerate([
+    ('Sources','A dated copy of the records fixes the period covered.'),
+    ('Approval','A named reviewer checks the figures and the files to be shared.'),
+    ('Publication','An automatic check stops publication if a file has changed or is missing.')]):
+    y=217+37*j
+    circle(62,y-3,4,'#77D7C3')
+    title(76,y,name,10.9,white)
+    para(170,y,368,body,10.45,13.5,white,2)
+title(39,353,'Safeguards behind the statistics',16.8)
 for i,(heading,body) in enumerate([
-    ('Private records stay private','Stata works with records in a restricted workspace. The public website has no direct connection to REDCap.'),
-    ('People check the proposed release','An authorised reviewer examines the results and checks every proposed public file for information that could identify someone.'),
-    ('Only approved files move to the website','The publication step checks the files against the approved list and stops if a file is missing or has changed.')]):
-    y=174+i*72
-    col=[blue,teal,purple][i]
-    if i<2: line(60,y+31,60,y+103,light,2)
-    circle(60,y+31,15,col)
-    title(60,y+35,str(i+1),11,white,align='mid')
-    rect(88,y,468,64,pale[i])
-    title(101,y+20,heading,11.8,col)
-    para(101,y+37,445,body,10.4,13.8,limit=2)
-title(39,419,'What makes the process reliable?',16.8)
-for i,(heading,body) in enumerate([
-    ('Consistent calculations','Stata scripts apply the same definitions and checks to each reporting period. The team can repeat the analysis and investigate unexpected changes.'),
-    ('Confidentiality across releases','The Registry hides counts from 1 to 5. It also checks whether totals, rates or comparisons with earlier releases could reveal them. An asterisk means the value is withheld, not zero.'),
-    ('Methods you can inspect','The Registry explains how it identifies cardiovascular events and deaths, what each measure means and where gaps in the data may affect interpretation.'),
-    ('Data that travel with their definitions','The software creates the public datasets and their metadata together. Labels, reporting periods and explanatory notes accompany the figures when you download them.')]):
-    y=451+i*78
-    icon(i,62,y+17,19)
-    title(96,y,heading,12.2,cols[i])
-    para(96,y+18,458,body,10.6,14.2,limit=3)
+    ('The same checks each month','Automated checks flag problems with dates and data structure. Stata applies consistent rules for counting events and calculating rates, so the team can reproduce a result.'),
+    ('Protection across tables and time','Counts of 1 to 5 are withheld. The team also checks whether totals, rates or differences between releases could reveal them. An asterisk marks a withheld figure.'),
+    ('Methods open to scrutiny','The Registry explains how it identifies events and deaths, where the evidence is uncertain and how gaps in reporting can affect a trend. Readers can judge which measure suits their decision.'),
+    ('Private records stay off the website','The site uses approved summaries and has no direct connection to patient records. Data files and their definitions are produced together so readers can interpret the figures they download.')]):
+    y=389+i*91
+    icon(i,62,y+19,19)
+    title(96,y,heading,12.4,cols[i])
+    para(96,y+19,458,body,10.8,14.5,limit=4)
 link(39,770,'How the Registry protects confidentiality',web+'methods/interpretation/confidentiality.html',teal)
 link(353,770,'Data quality and completeness',web+'methods/interpretation/data-quality-completeness.html')
 end()
 
 begin(3,'REPORTS AND UPDATES','Inside the report collection',purple)
-para(39,117,516,'Choose a page below to open the full publication on the Info-Hub.',11.6,16)
-# Source PDFs, one-based page numbers and public landing pages.
+para(39,117,516,'Select a preview or an underlined link to open the publication on the Info-Hub.',11.6,16)
+# The rolling edition is an interactive page. Its preview uses the actual site
+# listing artwork and section headings. The other previews are original PDF pages.
 examples=[
+    (None,0,'ONLINE   /   ROLLING THREE-MONTH UPDATE','Recent developments',
+     'Three months of events and deaths, with monthly detail and a longer trend.',
+     'June 2026 update','updates/2026-06/',3),
     ('annual/2025/bnr_cvd_public_health_update_2025.pdf',1,
-     'ONE-PAGE BRIEFING','The year at a glance','Headline figures and long-term trends on a single page for a meeting or briefing.',
+     'ONE-PAGE BRIEFING','The year at a glance','The headline figures and trends for your next meeting.',
      '2025 public health update','briefings/2025/',2),
     ('annual/2025/bnr_cvd_annual_report_2025.pdf',9,
-     'ANNUAL REPORT','The longer view','Explore how the pattern of heart attacks and strokes has changed over time, with the methods behind the estimates.',
+     'ANNUAL REPORT','The longer view','National trends in heart attacks, strokes and deaths, with the methods behind the estimates.',
      '2025 annual CVD report','annual/2025/',0),
     ('studies/case_fatality_2025/bnr_cvd_oneoff_case_fatality_2025.pdf',2,
-     'SPECIAL STUDY','The first 30 days','A closer look at deaths within 30 days of a heart attack or stroke in Barbados, covering 2010 to 2025.',
+     'SPECIAL STUDY','The first 30 days','Deaths within 30 days of a heart attack or stroke in Barbados, 2010 to 2025.',
      'Thirty-day case fatality','studies/case_fatality_2025/',1)]
-for i,(_,_,tag,name,desc,caption,path,k) in enumerate(examples):
-    y=141+184*i
-    rect(39,y,517,174,pale[k])
-    rect(61,y+13,109,154,light)
-    rect(57,y+9,109,154,white)
-    title(191,y+28,tag,9,cols[k])
-    title(191,y+58,name,16.7,navy)
-    para(191,y+81,344,desc,11.2,15.5,limit=4)
+for i,(file,_,tag,name,desc,caption,path,k) in enumerate(examples):
+    y=138+162*i
+    rect(39,y,517,153,pale[k])
+    rect(61,y+12,96,136,light)
+    rect(57,y+8,96,136,white)
+    title(178,y+25,tag,9,cols[k])
+    title(178,y+53,name,16,navy)
+    para(178,y+75,350,desc,11.1,15.5,limit=3)
     url=cvd+'reports/'+path
-    link(191,y+147,caption,url,cols[k])
-    c.linkURL(url,(57,H-y-163,166,H-y-9),relative=0)
-title(39,720,'Looking for the latest three months?',14.4)
-para(39,741,515,'Each rolling update brings together recent cardiovascular events and deaths.',10.8,14.5)
-link(39,770,'Browse rolling updates',cvd)
-link(373,770,'Explore the June 2026 edition',cvd+'reports/updates/2026-06/')
+    link(178,y+131,caption,url,cols[k])
+    c.linkURL(url,(57,H-y-144,153,H-y-8),relative=0)
+    if not file:
+        reef=root/'site/assets/images/listings/listing_reef_shallows.webp'
+        c.drawImage(str(reef),57,H-y-62,96,54)
+        title(63,y+75,'Rolling CVD update',6.8)
+        title(63,y+85,'June 2026',6.3,rust)
+        for j,label in enumerate(('Latest month','Last 3 months','Rolling 12-month trend')):
+            line(63,y+92+j*15,147,y+92+j*15)
+            txt(63,y+102+j*15,label,6.1,blue,B)
 end()
 c.save()
-
-# Use the actual pages as vector thumbnails without carrying over PDF annotations.
 writer=PdfWriter(clone_from=PdfReader(buffer))
 for i,(file,n,*_) in enumerate(examples):
+    if not file: continue
     src=PdfReader(reports/file).pages[n-1]
     src.pop('/Annots',None)
-    scale=min(109/float(src.mediabox.width),154/float(src.mediabox.height))
+    scale=min(96/float(src.mediabox.width),136/float(src.mediabox.height))
     writer.pages[2].merge_transformed_page(src,
-        Transformation().scale(scale).translate(57,H-304-184*i),expand=False)
-writer.add_metadata({'/Title':'The BNR Info-Hub | Cardiovascular health in Barbados',
+        Transformation().scale(scale).translate(57,H-282-162*i),expand=False)
+writer.add_metadata({'/Title':'The BNR Info-Hub | A new way to report CVD in Barbados',
                      '/Author':'Barbados National Registry','/CreationDate':'D:20261223'})
 with output.open('wb') as handle:
     writer.write(handle)
