@@ -6,6 +6,7 @@ ReportLab defaults keep the guide buildable on a machine without these fonts.
 import os
 from pathlib import Path
 from io import BytesIO
+from pypdf import PdfReader, PdfWriter, Transformation
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
@@ -15,7 +16,7 @@ from reportlab.lib.colors import HexColor
 
 root = Path(__file__).resolve().parents[2]
 crest = root / 'site/assets/images/uwi-crestonly-20p.png'
-output = Path.cwd() / 'BNR_Brochure_v0.4.pdf'
+output = Path.cwd() / 'BNR_Brochure_v0.5.pdf'
 folders = [Path(os.environ.get('WINDIR','C:/Windows'))/'Fonts',
            Path(os.environ.get('LOCALAPPDATA',''))/'Microsoft/Windows/Fonts',
            Path('/usr/share/fonts/truetype/artifacts/montserrat'),
@@ -122,184 +123,122 @@ def begin(n,section,heading,accent=blue):
     title(39,89,heading,21.2,width=518)
 def end():
     line(39,796,556,796)
-    txt(39,814,'BNR Info-Hub    /    Draft 0.4    /    23 December 2026',8.6,muted)
+    txt(39,814,'BNR Info-Hub    /    Draft 0.5    /    23 December 2026',8.6,muted)
     txt(459,814,'Source 3574cf6',8.5,muted,align='right')
-    title(556,814,f'{page:02}   /   04',9,navy,align='right')
+    title(556,814,f'{page:02}   /   03',9,navy,align='right')
     c.showPage()
-# The graphic uses the dashboard measures, frozen in the June 2026 report.
-# Check every display value. Never replace a missing or protected row with zero.
-from csv import DictReader
-from decimal import Decimal
-from hashlib import sha256
-
-from pypdf import PdfReader, PdfWriter, Transformation
-
 hero=root/'site/assets/images/bnr-hero1.jpg'
-update=root/'site/downloads/files/reports/cvd/annual/2025/bnr_cvd_public_health_update_2025.pdf'
-data=root/'site/surveillance/cvd/reports/updates/2026-06/data'
-if sha256(update.read_bytes()).hexdigest()!='34c6120132d85bba813ac092f850299c248375c78829a60b92f6e42f03a61667':
-    raise ValueError('The 2025 update changed. Review the illustration and text before rebuilding.')
-
-def counts(kind,release,expected):
-    result={}
-    with (data/(kind+'_release.csv')).open(encoding='utf-8-sig', newline='') as f:
-        for row in DictReader(f):
-            if not (row['period'].startswith('2025_q') and row['release_id']==release
-                    and row['event_type']=='all_cvd' and row['sex']==row['age_group']=='all'
-                    and row['statistic']=='quarterly_count'):
-                continue
-            if kind=='event' and row['source_status']!='hospital_registered': continue
-            if kind=='mortality' and row['case_definition']!='primary_clear_likely': continue
-            q=int(row['period_quarter'])
-            if q in result or row['suppression_status']!='none' or row['period_complete']!='1':
-                raise ValueError('Unexpected or protected row in '+kind)
-            result[q]=Decimal(row['display_value'])
-    if result!=dict(enumerate(expected,1)):
-        raise ValueError('Recheck published quarterly figures for '+kind)
-    return expected
-
-events=counts('event','cvd_2026_06',[241,282,270,230])
-deaths=counts('mortality','mort_2026_06',[101,92,84,91])
-begin(1,'','Cardiovascular health in Barbados')
+reports=root/'site/downloads/files/reports/cvd'
+begin(1,'','The BNR Info-Hub')
 c.drawImage(str(crest),39,H-86,46,62,preserveAspectRatio=True,mask='auto')
 title(100,46,'The University of the West Indies',12.6)
 title(100,66,'BARBADOS NATIONAL REGISTRY',9.6,teal)
 title(556,47,'BNR INFO-HUB',14,blue,align='right')
-txt(556,65,'December 2026',9.4,muted,align='right')
-c.drawImage(str(hero),0,H-207,W,107)
-rect(0,207,W,100,navy)
-title(39,239,'Cardiovascular health in Barbados',24.5,white,width=517)
-para(39,265,515,'The BNR Info-Hub brings together evidence on heart attacks, strokes and cardiovascular deaths. Explore trends, check how the figures were calculated and download the data behind them.',11.6,15.7,white,3)
-title(39,340,'A year in the dashboards',17)
-title(556,340,'BARBADOS    /    2025',9,teal,align='right')
-para(39,362,516,'Choose a period, then explore the figures by age or sex. These examples show quarterly counts for all ages and both sexes.',10.9,14.7,limit=2)
-for j,(series,name,accent,bg,tag,path) in enumerate([
-    (events,'Hospital-recorded events',blue,ice,'Events dashboard','burden'),
-    (deaths,'Cardiovascular deaths',teal,mint,'Deaths dashboard','mortality')]):
-    x=39+267*j
-    rect(x,397,250,199,bg)
-    title(x+13,420,name,12.2,accent)
-    for i,(quarter,v) in enumerate(zip(['Jan–Mar','Apr–Jun','Jul–Sep','Oct–Dec'],series)):
-        u=x+38+57*i
-        h=v*.338
-        rect(u-15,544-h,30,h,accent)
-        title(u,537-h,str(v),10.3,accent,align='mid')
-        txt(u,560,quarter,8.5,ink,R,'mid')
-    line(x+10,544,x+240,544,muted,.7)
-    link(x+14,582,tag,cvd+'metrics/'+path+'/',accent)
-para(39,614,517,'Both charts use the same scale. Deaths follow the Registry’s primary definition. The deaths chart covers all qualifying deaths, including those outside hospital.',9.4,13,muted,2)
-line(39,654,556,654)
-for x,k,name,desc,url in [
-    (39,2,'Read the reports','See how the year compares with earlier years.',cvd),
-    (305,3,'Reuse the data','Get CSV and Stata files with labels and notes.',web+'downloads/')]:
-    icon(k,x+20,696,20)
-    link(x+51,683,name,url,cols[k])
-    para(x+51,705,193,desc,10.3,14,limit=3)
-link(39,766,'Visit the Info-Hub',web)
-txt(556,766,'Chart source: BNR releases cvd_2026_06 and mort_2026_06',8.6,muted,R,'right')
+txt(556,66,'December 2026',9.4,muted,align='right')
+# Clip a 27 pt strip from the centre of the original banner at its native aspect ratio.
+c.saveState()
+clip=c.beginPath()
+clip.rect(0,H-125,W,27)
+c.clipPath(clip,stroke=0)
+h=W*202/1279
+c.drawImage(str(hero),0,H-111.5-h/2,W,h)
+c.restoreState()
+rect(0,125,W,120,navy)
+title(39,163,'Cardiovascular health in Barbados',24.5,white,width=517)
+para(39,189,515,'How are heart attacks and strokes changing across Barbados? The BNR Info-Hub brings national surveillance data, reports and methods together so you can explore the evidence and use it in your work.',11.7,16.6,white,3)
+title(39,280,'Start with your question',17.5)
+link(438,279,'Visit the Info-Hub',web)
+for i,(heading,body,links) in enumerate([
+    ('How much care might people need?',
+     'Use event counts to see the volume of heart attacks and strokes over time. Break the figures down by age and sex to help plan services. One person can have more than one event.',
+     [('Events dashboard',cvd+'metrics/burden/'),('Public tables',cvd+'tables/')]),
+    ('Are rates changing over time?',
+     'Use rates to compare years when the population has changed. Age-standardised rates help you see how much of a trend remains after accounting for differences in age structure.',
+     [('Deaths dashboard',cvd+'metrics/mortality/'),('Methods and definitions',web+'methods/')]),
+    ('What should I take to a meeting?',
+     'Start with a one-page briefing. Follow a rolling three-month update for recent patterns, or explore the annual report and special studies for a fuller explanation.',
+     [('Reports and updates',cvd),('Latest releases',web+'news/')]),
+    ('Can I use the figures in my own work?',
+     'Find the release you need in the open data catalogue. Download summary data in CSV or Stata format, with labels and notes to help you interpret the measures and cite the Registry.',
+     [('Download data',web+'downloads/')])]):
+    y=319+i*115
+    line(39,y-19,556,y-19)
+    icon(i,64,y+21)
+    title(105,y,heading,13.2,cols[i])
+    para(105,y+20,449,body,11.1,15.4,limit=4)
+    for j,(s,url) in enumerate(links):
+        link(105+162*j,y+80,s,url,cols[i])
 end()
 
-begin(2,'BEHIND THE FIGURES','Why two event counts can both be right',teal)
-para(39,119,514,'The hospital count and the national estimate answer different questions. The difference matters when a team uses the figures to plan services for Barbados.',11.6,16,limit=3)
-for x,color,bg,n,sub,desc in [
-    (39,blue,ice,'1,023','Hospital-recorded events','How many heart attacks and strokes did the Registry identify in hospital records in 2025?'),
-    (305,teal,mint,'1,118','Estimated national events','How many events does the Registry estimate occurred across Barbados in 2025, including those missed by hospital records?')]:
-    rect(x,171,251,164,bg)
-    title(x+15,219,n,36,color)
-    title(x+15,244,sub,12,color)
-    para(x+15,267,221,desc,10.7,14.6,limit=5)
-para(39,361,517,'The primary national estimate also draws on death certificates with clear or likely cardiovascular evidence. It allows for overlap with hospital records, so the two headline figures should never be added together.',11,15,limit=4)
-link(39,425,'Explore the definitions',web+'methods/')
-link(292,425,'Read the 2025 annual report',cvd+'reports/annual/2025/',teal)
-line(39,447,556,447)
-title(39,478,'How private records become public statistics',15.7)
-for i,(name,a,b,color) in enumerate([
-    ('PRIVATE','REDCap records','Stata calculations',navy),('HUMAN REVIEW','Check the figures','Approve exact files',teal),('PUBLIC','Summary data','Reports and charts',blue)]):
-    x=39+i*180
-    rect(x,497,157,76,color)
-    title(x+11,518,name,9.1,white)
-    txt(x+11,542,a,10.8,white)
-    txt(x+11,558,b,10.8,white)
-    if i<2: arrow(x+159,535,x+177,535)
-for i,(name,desc) in enumerate([
-    ('Repeatable calculations','Stata runs the same checks and calculations for each release. The team can trace a figure to its reporting period and approved files.'),
-    ('Protection across releases','Counts of 1 to 5 are hidden. Related totals, rates and changes over time are also withheld if they could reveal a protected value. An asterisk does not mean zero.'),
-    ('Open data with context','Code creates the summary datasets and metadata together. The website lists the downloads and uses the approved figures without connecting to patient records.')]):
-    y=604+i*65
-    icon([0,1,3][i],59,y+10,18)
-    title(92,y,name,11.9,[blue,teal,rust][i])
-    para(92,y+16,461,desc,10.2,13.1,limit=3)
+begin(2,'BEHIND THE FIGURES','Why you can trust the figures',teal)
+para(39,119,515,'A figure in a dashboard, a table or a download can be traced back to the release the Registry approved. The same checks apply each time the team updates the data.',11.7,16.5,limit=3)
+for i,(heading,body) in enumerate([
+    ('Private records stay private','Stata works with records in a restricted workspace. The public website has no direct connection to REDCap.'),
+    ('People check the proposed release','An authorised reviewer examines the results and checks every proposed public file for information that could identify someone.'),
+    ('Only approved files move to the website','The publication step checks the files against the approved list and stops if a file is missing or has changed.')]):
+    y=174+i*72
+    col=[blue,teal,purple][i]
+    if i<2: line(60,y+31,60,y+103,light,2)
+    circle(60,y+31,15,col)
+    title(60,y+35,str(i+1),11,white,align='mid')
+    rect(88,y,468,64,pale[i])
+    title(101,y+20,heading,11.8,col)
+    para(101,y+37,445,body,10.4,13.8,limit=2)
+title(39,419,'What makes the process reliable?',16.8)
+for i,(heading,body) in enumerate([
+    ('Consistent calculations','Stata scripts apply the same definitions and checks to each reporting period. The team can repeat the analysis and investigate unexpected changes.'),
+    ('Confidentiality across releases','The Registry hides counts from 1 to 5. It also checks whether totals, rates or comparisons with earlier releases could reveal them. An asterisk means the value is withheld, not zero.'),
+    ('Methods you can inspect','The Registry explains how it identifies cardiovascular events and deaths, what each measure means and where gaps in the data may affect interpretation.'),
+    ('Data that travel with their definitions','The software creates the public datasets and their metadata together. Labels, reporting periods and explanatory notes accompany the figures when you download them.')]):
+    y=451+i*78
+    icon(i,62,y+17,19)
+    title(96,y,heading,12.2,cols[i])
+    para(96,y+18,458,body,10.6,14.2,limit=3)
+link(39,770,'How the Registry protects confidentiality',web+'methods/interpretation/confidentiality.html',teal)
+link(353,770,'Data quality and completeness',web+'methods/interpretation/data-quality-completeness.html')
 end()
 
-begin(3,'THE MONTHLY RELEASE','From a monthly extract to the website')
-para(39,118,514,'Once a month has ended, the analyst chooses the authorised year and month in the Stata BNR menu. Each extract includes earlier records available in REDCap up to that cut-off. Use the same period throughout each workflow.',11.3,15.7,limit=3)
-for x,name,steps in [
-    (39,'CVD events',[
-    ('Extract event records','Select events from 1 January 2024 through the chosen month-end.'),
-    ('Add the historical records','Combine the extract with the fixed 2009–2023 event history. Check dates and totals.'),
-    ('Prepare the analysis','Create the datasets needed to calculate the event measures.'),
-    ('Calculate the measures','Produce counts and rates for heart attacks and strokes.'),
-    ('Prepare, review and approve','Check results and disclosure risks in the proposed files. Record approval only when the checks pass.')]),
-    (304,'CVD deaths',[
-    ('Extract death certificates','Exclude deaths after the cut-off. Keep missing or invalid dates for review.'),
-    ('Classify deaths','Assess the evidence for cardiovascular disease on each death certificate.'),
-    ('Calculate the measures','Produce death counts, crude rates and age-standardised rates.'),
-    ('Prepare and review','Check the proposed figures and every public file for disclosure risks.'),
-    ('Record approval','An authorised reviewer approves the exact files that passed the checks.')])]:
-    rect(x,179,252,35,navy)
-    title(x+12,202,name,14,white)
-    for i,(head,body) in enumerate(steps):
-        y=217+i*66
-        review=i==4 or (i==3 and x==304)
-        col=teal if review else blue
-        rect(x,y,252,63,mint if review else ice)
-        if i>0: line(x+17,y-4,x+17,y+16,col)
-        if i<4: line(x+17,y+16,x+17,y+63,col)
-        circle(x+17,y+16,9,col)
-        title(x+17,y+19.5,str(i+1),9.5,white,align='mid')
-        title(x+34,y+19,head,10.9,col,width=213)
-        para(x+34,y+34,211,body,9.9,12.7,limit=3)
-    arrow(x+126,546,x+126,563)
-rect(39,566,517,73,navy)
-title(53,588,'6    Publish each approved release in Stata',13.1,white)
-para(53,608,488,'Approval alone leaves the results private. Step 6 checks each approved package, creates the official public release and copies it to the website folders.',10.9,14.5,white,2)
-arrow(297,641,297,658)
-title(39,680,'Make the results visible online',15)
-para(39,701,514,'The publisher builds and checks the site locally. Once the reviewed change merges into the main branch, GitHub builds and deploys the site. Check the live dashboards, tables and downloads for the correct period.',10.9,14.8,limit=3)
-rect(39,748,517,33,sand)
-title(50,769,'If a check fails, stop. Correct the source and repeat the affected steps.',10.6,rust)
-end()
-
-begin(4,'REPORTS AND UPDATES','A report for each decision',purple)
-para(39,117,515,'Use the rolling update for a recent snapshot, the annual report for longer trends and a special study for a focused question.',11.7,16,limit=2)
-rect(39,170,517,364,lilac)
-rect(58,192,230,325,'#D6CDE5')
-rect(54,187,230,325,white)
-title(304,204,'FROM THE 2025 REPORT',9.4,purple)
-title(304,237,'A briefing in one page',14.7,navy)
-para(304,260,234,'For a meeting, take the one-page public health update. It reproduces the final page of the annual report, with the same estimates and trend charts.',10.8,15,limit=6)
-title(304,371,'368',31,teal)
-title(304,392,'cardiovascular deaths',12,teal)
-para(304,413,232,'The primary death count for Barbados in 2025. The report also shows how age-standardised rates changed between 2010 and 2025.',10.3,14,limit=5)
-link(304,493,'Open the full-size briefing',cvd+'reports/briefings/2025/',purple)
-c.linkURL(cvd+'reports/briefings/2025/',(54,H-512,284,H-187),relative=0)
-title(39,569,'What changed recently?',15.5,blue)
-para(39,590,516,'Each rolling update covers three months. The team saves the exact event and mortality releases used for that edition. Earlier reports keep their original figures when the dashboards move on.',10.9,14.8,limit=3)
-link(39,645,'Explore the June 2026 update',cvd+'reports/updates/2026-06/')
-line(39,664,556,664)
-title(39,692,'What happens after a heart attack or stroke?',15,teal)
-para(39,714,516,'The Registry’s special study examines deaths within 30 days of a heart attack or stroke between 2010 and 2025. The report and its supporting data are available together.',10.9,14.8,limit=3)
-link(39,770,'Read the 30-day case-fatality study',cvd+'reports/studies/case_fatality_2025/',teal)
-link(382,770,'Browse all reports',cvd)
+begin(3,'REPORTS AND UPDATES','Inside the report collection',purple)
+para(39,117,516,'Choose a page below to open the full publication on the Info-Hub.',11.6,16)
+# Source PDFs, one-based page numbers and public landing pages.
+examples=[
+    ('annual/2025/bnr_cvd_public_health_update_2025.pdf',1,
+     'ONE-PAGE BRIEFING','The year at a glance','Headline figures and long-term trends on a single page for a meeting or briefing.',
+     '2025 public health update','briefings/2025/',2),
+    ('annual/2025/bnr_cvd_annual_report_2025.pdf',9,
+     'ANNUAL REPORT','The longer view','Explore how the pattern of heart attacks and strokes has changed over time, with the methods behind the estimates.',
+     '2025 annual CVD report','annual/2025/',0),
+    ('studies/case_fatality_2025/bnr_cvd_oneoff_case_fatality_2025.pdf',2,
+     'SPECIAL STUDY','The first 30 days','A closer look at deaths within 30 days of a heart attack or stroke in Barbados, covering 2010 to 2025.',
+     'Thirty-day case fatality','studies/case_fatality_2025/',1)]
+for i,(_,_,tag,name,desc,caption,path,k) in enumerate(examples):
+    y=141+184*i
+    rect(39,y,517,174,pale[k])
+    rect(61,y+13,109,154,light)
+    rect(57,y+9,109,154,white)
+    title(191,y+28,tag,9,cols[k])
+    title(191,y+58,name,16.7,navy)
+    para(191,y+81,344,desc,11.2,15.5,limit=4)
+    url=cvd+'reports/'+path
+    link(191,y+147,caption,url,cols[k])
+    c.linkURL(url,(57,H-y-163,166,H-y-9),relative=0)
+title(39,720,'Looking for the latest three months?',14.4)
+para(39,741,515,'Each rolling update brings together recent cardiovascular events and deaths.',10.8,14.5)
+link(39,770,'Browse rolling updates',cvd)
+link(373,770,'Explore the June 2026 edition',cvd+'reports/updates/2026-06/')
 end()
 c.save()
 
-# Place the original approved page at reduced size. No rasterisation or edits.
+# Use the actual pages as vector thumbnails without carrying over PDF annotations.
 writer=PdfWriter(clone_from=PdfReader(buffer))
-brief=PdfReader(update)
-scale=229/float(brief.pages[0].mediabox.width)
-writer.pages[3].merge_transformed_page(brief.pages[0],
-    Transformation().scale(scale).translate(54,H-512),expand=False)
+for i,(file,n,*_) in enumerate(examples):
+    src=PdfReader(reports/file).pages[n-1]
+    src.pop('/Annots',None)
+    scale=min(109/float(src.mediabox.width),154/float(src.mediabox.height))
+    writer.pages[2].merge_transformed_page(src,
+        Transformation().scale(scale).translate(57,H-304-184*i),expand=False)
+writer.add_metadata({'/Title':'The BNR Info-Hub | Cardiovascular health in Barbados',
+                     '/Author':'Barbados National Registry','/CreationDate':'D:20261223'})
 with output.open('wb') as handle:
     writer.write(handle)
 print(output)
