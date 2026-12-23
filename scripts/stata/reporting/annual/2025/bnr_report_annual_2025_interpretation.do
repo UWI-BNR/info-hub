@@ -1,16 +1,16 @@
 /*******************************************************************************
 DO-FILE: bnr_report_annual_2025_interpretation.do
-VERSION: 1.4.0 (18 September 2026)
+VERSION: 1.4.1 (23 December 2026)
 PURPOSE: Analyst-owned interpretation text for the 2025 annual CVD report.
 
 EDITING RULE:
   Edit narrative locals in this file only when updating 2025 interpretation.
   Do not place calculations, release selection or publication logic here.
 
-The text below is a design-development interpretation based on the approved
-public releases cvd_2026_01 and mort_2026_07. It is intentionally concise so
-page flow can be judged in the candidate PDF. It remains subject to analyst
-review before approval.
+Reconciled against approved public releases cvd_2026_06 and mort_2026_06.
+Counts use the same whole-number presentation as the tables. Comparisons
+use unrounded release values. Recheck every claim if either input changes.
+Analyst review of the complete candidate is required before approval.
 
 STATA NAMING NOTE:
   Local macro names are kept comfortably below Stata's 31-character limit.
@@ -49,17 +49,17 @@ local refit_position_date     "30 November 2026"
 * -----------------------------------------------------------------------------
 
 * EDITABLE BLOCK.
-* These three messages appear in order at the bottom of the one-page annual
+* These four messages appear in order at the bottom of the one-page annual
 * summary. Each should state one decision-relevant finding in plain language.
 
 local annual_summary_message_1 ///
-    "There were 1,021 hospital-recorded CVD events in 2025, about 27% above the published previous-five-year average of 805.8. The Primary national estimate was 1,115.8 events after adding the estimated contribution from events identified through death records."
+    "Hospital records showed 1,023 CVD events in 2025, about 27% above the previous five-year average of 805.8. Including the estimated contribution from death certificates brings the Primary national estimate to 1,118 events."
 
 local annual_summary_message_2 ///
-    "The Primary national age-standardised CVD event rate was higher in men than women: 288.8 compared with 184.0 per 100,000."
+    "The Primary national age-standardised CVD event rate was higher in men than women, at 288.8 compared with 184.6 per 100,000."
 
 local annual_summary_message_3 ///
-    "Stroke accounted for 67.9% of hospital-recorded CVD events in 2025."
+    "Stroke accounted for 67.8% of hospital-recorded CVD events in 2025."
 
 local annual_summary_message_4 ///
     "There were 368 Primary CVD deaths in 2025, about 7% below the previous-five-year mean of 394.2. The Inclusive definition counted 588 deaths, close to its recent five-year comparator, showing how strongly mortality totals depend on whether Possible deaths are included. Read more about our CVD death definitions in chapter 4|Methods."
@@ -75,13 +75,13 @@ local annual_summary_message_4 ///
 * on that page. Do not type headline numbers into the page template itself.
 
 local annual_phu_message_1 ///
-    "BNR recorded 1,116 CVD events in 2025, an age-standardised rate of 229 per 100,000. The rate returned to approximately its 2019 level after several years of lower recorded rates, reinforcing the need for sustained cardiovascular prevention and service preparedness."
+    "BNR estimates that 1,118 CVD events occurred in 2025. The Primary national age-standardised rate of 229 per 100,000 was close to its 2019 level after several lower years, reinforcing the need for prevention and service preparedness."
 
 local annual_phu_message_2 ///
-    "Stroke accounted for 758 events—around two-thirds of all CVD events—and its rate was more than twice the heart-event rate. However, heart disease and stroke contributed almost equally to CVD deaths, supporting strong prevention, acute care and rehabilitation pathways for both conditions."
+    "An estimated 759 events were strokes, around two-thirds of all CVD events. The age-standardised stroke rate was more than twice the heart-event rate. Heart disease and stroke contributed almost equally to CVD deaths, supporting prevention, acute care and rehabilitation for both conditions."
 
 local annual_phu_message_3 ///
-    "CVD events returned to a high level in 2025, while the mortality rate remained near its recent low. This pattern is consistent with improved survival, although better identification of non-fatal events may also contribute. If sustained, it means more people living with CVD and greater need for rehabilitation, secondary prevention and continuing care."
+    "The CVD event rate returned to a high level in 2025 while mortality remained near its recent low. Improved survival and better detection of non-fatal events could both contribute. These trends alone cannot establish whether survival improved. Services should plan for rehabilitation, secondary prevention and continuing care."
 
 * -----------------------------------------------------------------------------
 * CVD events
@@ -95,38 +95,38 @@ local annual_phu_message_3 ///
 
 * CVD COMBINED
 local ann_evt_counts_text ///
-    "Hospital-recorded CVD events reached 1,021 in 2025: the highest annual count in the 2010 to 2025 series and 27% above the previous-five-year mean of 805.8. After including the estimated contribution from death-certificate-only events, the Primary national estimate was 1,115.8 and the Inclusive estimate was 1,165.4. All three measures point to an unusually high CVD event burden in 2025."
+    "Hospital records showed 1,023 CVD events in 2025, the highest count in the 2010 to 2025 series and 27% above the previous five-year mean of 805.8. Including the estimated contribution from death certificates brings the Primary national estimate to 1,118 and the Inclusive estimate to 1,167. All three measures point to an unusually high CVD event burden in 2025."
 
 local ann_evt_rates_text ///
-    "After allowing for differences in population age, the Primary national CVD event rate rose from 190.9 per 100,000 in 2024 to 228.8 in 2025, close to the series high of 232.6 in 2019. The 2025 hospital-recorded rate was 210.1 and the Inclusive national rate was 238.3. The three estimates give the same broad message of a high-rate year, while their separate confidence intervals and linkage ranges describe the uncertainty around the exact national level."
+    "After allowing for differences in population age, the Primary national CVD event rate rose from 190.9 per 100,000 in 2024 to 229.1 in 2025, close to the series high of 232.6 in 2019. The 2025 hospital-recorded rate was 210.5 and the Inclusive national rate was 238.6. All three measures point to a high-rate year. Confidence intervals and linkage ranges describe different sources of uncertainty."
 
 local ann_evt_type_text ///
-    "Stroke made up about two thirds of hospital-recorded CVD events in 2025: 693 Stroke events compared with 328 Heart events. The same ordering is visible in the Primary national age-standardised rates, at 155.1 per 100,000 for Stroke and 73.7 for Heart."
+    "Strokes accounted for about two-thirds of hospital-recorded CVD events in 2025, with 694 strokes and 329 heart events. The Primary national age-standardised rates were 155.3 per 100,000 for stroke and 73.8 for heart events."
 
 local ann_evt_sex_text ///
-    "The 2025 Primary national age-standardised CVD event rate was 288.8 per 100,000 in men and 184.0 in women: about 57% higher in men. The male rate has been higher in every year of the 2010 to 2025 series, and the 2025 confidence intervals are clearly separated. This persistent difference is important for prevention and service planning; understanding its causes requires evidence on risk factors, diagnosis and access to care."
+    "The 2025 Primary national age-standardised CVD event rate was 288.8 per 100,000 in men and 184.6 in women, about 56% higher in men. The male rate was higher in every year from 2010 to 2025. The 2025 confidence intervals are clearly separated. This persistent difference matters for prevention and service planning. Its causes require evidence on risk factors, diagnosis and access to care."
 
 local ann_evt_age_text ///
-    "Hospital-recorded events were almost evenly divided by age in 2025: 508 among people under 70 and 511 among people aged 70 or older. Both groups were above their previous-five-year means of 416.2 and 388.2, so both contributed to the high overall count."
+    "In 2025, hospitals recorded 508 events among people under 70 and 513 among those aged 70 or older. Both counts exceeded their previous five-year means of 416.2 and 388.2 respectively. The age breakdown covers only events that could be assigned to an age group."
 
 * HEART and STROKE
 local ann_evt_heart_counts_text ///
-    "Hospital-recorded heart events reached 328 in 2025: the highest annual count in the 2010 to 2025 series and 36% above the previous-five-year mean of 240.4. The Primary national estimate was 358.2 and the Inclusive estimate was 365.1. The closeness of the two national estimates strengthens the conclusion that 2025 was an unusually high year for Heart events."
+    "Hospital records showed 329 heart events in 2025, the highest count in the 2010 to 2025 series and 37% above the previous five-year mean of 240.4. The Primary national estimate was 359 and the Inclusive estimate was 366. Both estimates support the conclusion that 2025 was an unusually high year for heart events."
 
 local ann_evt_stroke_counts_text /// 
-    "Hospital-recorded stroke events reached 693 in 2025: the highest annual count in the 2010 to 2025 series and 23% above the previous-five-year mean of 565.4. The Primary national estimate was 757.5 and the Inclusive estimate was 798.2. As Stroke is the larger event group, this increase contributed most of the overall excess in CVD events above the recent mean."
+    "Hospital records showed 694 strokes in 2025, the highest count in the 2010 to 2025 series and 23% above the previous five-year mean of 565.4. The Primary national estimate was 759 and the Inclusive estimate was 799. Strokes accounted for most of the excess in hospital-recorded CVD events above the recent mean."
 
 local ann_evt_heart_rates_text ///
-    "The 2025 Primary national heart event rate was 73.7 per 100,000, up from 59.9 in 2024 and the highest point estimate since 2019. The hospital-recorded rate was 67.7 and the Inclusive national rate was 74.9. The 2024 and 2025 confidence intervals overlap slightly, so further years will help show whether this increase is sustained."
+    "The 2025 Primary national heart event rate was 73.8 per 100,000, up from 59.9 in 2024 and the highest point estimate since 2019. The hospital-recorded rate was 67.9 and the Inclusive national rate was 75.1. The 2024 and 2025 Primary confidence intervals overlap slightly. Further years will help show whether the increase is sustained."
 
 local ann_evt_stroke_rates_text ///
-    "The 2025 Primary national stroke event rate was 155.1 per 100,000, up from 131.0 in 2024 and the highest point estimate since 2016. The hospital-recorded rate was 142.5 and the Inclusive national rate was 163.0. The rise is visible across all three measures, supporting the broader finding of a high CVD event rate in 2025."
+    "The 2025 Primary national stroke rate was 155.3 per 100,000, up from 131.0 in 2024 and the highest point estimate since 2016. The hospital-recorded rate was 142.6 and the Inclusive national rate was 163.2. The rise across all three measures supports the broader finding of a high CVD event rate in 2025."
 
 local ann_evt_heart_sex_text ///
-    "The 2025 Primary national heart event rate was 93.4 per 100,000 in men and 56.7 in women: about 65% higher in men. The male rate has been higher throughout the 2010 to 2025 series, and the 2025 confidence intervals are clearly separated. This persistent pattern is important for prevention and service planning, while its causes require further evidence."
+    "The 2025 Primary national heart event rate was 93.4 per 100,000 in men and 57.0 in women, about 64% higher in men. The male rate was higher throughout the 2010 to 2025 series. The 2025 confidence intervals are clearly separated. This persistent pattern is important for prevention and service planning, while its causes require further evidence."
 
 local ann_evt_stroke_sex_text ///
-    "The 2025 Primary national stroke event rate was 195.4 per 100,000 in men and 127.3 in women: about 54% higher in men. Rates rose for both sexes from 2024, with a larger increase among men. The 2025 confidence intervals are clearly separated, making this an important difference to monitor and address."
+    "The 2025 Primary national stroke rate was 195.4 per 100,000 in men and 127.6 in women, about 53% higher in men. Rates rose for both sexes from 2024, with a larger increase among men. The 2025 confidence intervals are clearly separated, making this an important difference to monitor and address."
 
 * Backward-compatible umbrella local retained for the earlier standard file.
 local annual_events_interpretation ///
@@ -190,7 +190,7 @@ local annual_mortality_interpretation ///
 * matrices. Describe reliance/sensitivity, not data-quality grades or causes.
 
 local ann_evt_quality_text ///
-    "In 2025, the estimated additional DCO contribution was about 8.5% of the Primary national event estimate for All CVD, Heart and Stroke. The similarity across the three groups is useful context: death-record ascertainment contributes meaningfully to the national estimate, but it is not the dominant component of the 2025 event total."
+    "In 2025, events identified through death certificates alone contributed an estimated 8.5% of the Primary national estimate for all CVD, 8.4% for heart events and 8.5% for stroke. Death certificates add meaningfully to the national estimates, while hospital records account for most events."
 
 local ann_mort_quality_text ///
     "Possible-only deaths accounted for 37.4% of the 2025 Inclusive CVD total deaths. The corresponding proportions were also substantial for Heart and Stroke, at about 36% and 39%. These are sensitivity indicators for cause-of-death classification on death certificates. We use these sensitivity results in the absence of national underlying cause of death recording. Read more about our CVD death definitions in chapter 4|Methods."
