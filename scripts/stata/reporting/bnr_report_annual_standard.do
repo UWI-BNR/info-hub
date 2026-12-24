@@ -1,8 +1,11 @@
 /*******************************************************************************
 DO-FILE: bnr_report_annual_standard.do
-VERSION: 2.7.0 (20 September 2026)
+VERSION: 2.7.1 (23 December 2026)
 PURPOSE: Reusable putpdf composition for the standard annual CVD surveillance
          section.
+
+2.7.1: Limit both report datasets to the selected reporting year and earlier.
+  The release date can be later than the end of the reporting year.
 
 DESIGN PASS 2.7.0:
   - Read all printed Info-Hub addresses from the controlled locals supplied by
@@ -23,7 +26,7 @@ DESIGN CONTRACT:
     the visual identity.
   - The cover and Year in Brief use fixed invisible-table layout grids so the
     page is composed deliberately rather than allowed to flow unpredictably.
-  - Results graphics show the complete approved annual time series.
+  - Results graphics show the approved annual series through the report year.
   - Exact result tables show the latest five complete years in wide form.
   - Public-facing headings use counts/events/deaths rather than "burden".
   - Graph furniture is deliberately sparse.
@@ -232,6 +235,18 @@ foreach v in period_year period_complete value numerator denominator ///
         ci_lower_value ci_upper_value comparison_n {
     capture destring `v', replace force
 }
+save "`annual_mortality_data'", replace
+
+* -----------------------------------------------------------------------------
+* 2a. Apply the reporting cut-off to the temporary copies only.
+* A later release can contain complete months or years after the report year.
+* All tables, graphs and the one-page update use these same two copies.
+use "`annual_event_data'", clear
+keep if period_year <= `report_year_num'
+save "`annual_event_data'", replace
+
+use "`annual_mortality_data'", clear
+keep if period_year <= `report_year_num'
 save "`annual_mortality_data'", replace
 
 * -----------------------------------------------------------------------------
@@ -619,8 +634,8 @@ if r(N) >= 2 {
     sort period_year period_month
 
     * Create one variable for each historical year.
-    * The current report year is excluded from these variables.
-    separate value if period_year != `report_year_num', ///
+    * Only years before the reporting year form the comparison lines.
+    separate value if period_year < `report_year_num', ///
         by(period_year) generate(yib_historical)
 
     * Create rolling comparator years 

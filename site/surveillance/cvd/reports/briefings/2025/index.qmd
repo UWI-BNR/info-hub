@@ -2,14 +2,14 @@
 title: "CVD public health update: 2025"
 description: "A one-page summary of CVD cases and deaths in Barbados in 2025."
 date: 2026-11-29
-date-modified: 2026-09-30
-report-id: bnr_cvd_public_health_update_2025_v1
+date-modified: 2026-12-24
+report-id: bnr_cvd_public_health_update_2025_v2
 report-type: Public health update
-report-version: v1
+report-version: v2
 coverage-period: 2025
 event-release-id: cvd_2026_06
 mortality-release-id: mort_2026_06
-related-report-id: bnr_cvd_annual_report_2025_v1
+related-report-id: bnr_cvd_annual_report_2025_v2
 image: "/assets/images/listings/listing_mountain_coast.webp"
 image-alt: "Mountain coast in the Caribbean."
 categories:
@@ -23,6 +23,6 @@ format:
 
 This concise update accompanies the [complete Annual CVD report](../../annual/2025/index.qmd).
 
-[Open or download the one-page PDF](../../../../../downloads/files/reports/cvd/annual/2025/bnr_cvd_public_health_update_2025.pdf?v=1){.btn .btn-primary} [Open the complete annual report](../../annual/2025/index.qmd){.btn .btn-outline-primary}
+[Open or download the one-page PDF](../../../../../downloads/files/reports/cvd/annual/2025/bnr_cvd_public_health_update_2025.pdf?v=2){.btn .btn-primary} [Open the complete annual report](../../annual/2025/index.qmd){.btn .btn-outline-primary}
 
-<iframe src="../../../../../downloads/files/reports/cvd/annual/2025/bnr_cvd_public_health_update_2025.pdf?v=1" title="CVD public health update: 2025" width="100%" height="900"></iframe>
+<iframe src="../../../../../downloads/files/reports/cvd/annual/2025/bnr_cvd_public_health_update_2025.pdf?v=2" title="CVD public health update: 2025" width="100%" height="900"></iframe>
